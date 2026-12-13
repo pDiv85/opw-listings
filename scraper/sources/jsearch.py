@@ -14,7 +14,8 @@ from ..common import Blocked, clean, parse_iso, parse_salary
 from ..geo import normalise_location
 from ..relevance import job_match
 
-ENDPOINT = "https://jsearch.p.rapidapi.com/search"
+# v5 retired /search (it now answers 404); /search-v2 pages with an opaque cursor instead of page numbers.
+ENDPOINT = "https://jsearch.p.rapidapi.com/search-v2"
 
 
 def fetch(src: dict, ctx) -> list[dict]:
@@ -24,8 +25,7 @@ def fetch(src: dict, ctx) -> list[dict]:
     headers = {"X-RapidAPI-Key": key, "X-RapidAPI-Host": "jsearch.p.rapidapi.com"}
     out, seen = [], set()
     for q in src["queries"]:
-        params = {"query": q["query"], "page": 1, "num_pages": int(src.get("num_pages", 1)),
-                  "date_posted": "month", "country": q["country_code"].lower()}
+        params = {"query": q["query"], "date_posted": "month", "country": q["country_code"].lower()}
         data = ctx.http.get(ENDPOINT, params=params, headers=headers, expect_json=True)
         if data.get("status") not in (None, "OK"):
             raise RuntimeError(f"JSearch error: {str(data)[:200]}")
