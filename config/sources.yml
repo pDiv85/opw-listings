@@ -1,0 +1,159 @@
+# OPW Listings — source configuration
+# Edit this file (on GitHub: pencil icon → Commit) to switch sources on/off, change keywords or page limits.
+# Changes apply from the next scheduled run.
+
+settings:
+  request_delay_seconds: 2.5         # politeness gap between requests to the same run
+  timeout_seconds: 30
+  user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
+
+# ---------------------------------------------------------------------------------------------- JOBS
+jobs:
+  max_age_days: 30                   # jobs leave the website 30 days after the ORIGINAL posting date
+  expiry_basis: original             # (agents' "refreshed" re-posts keep their first date)
+  missing_runs_before_removal: 4     # ...or earlier, once absent from their site for 4 runs (≈24 h)
+  relevance:
+    # Leave a list out to use the built-in defaults (scraper/relevance.py). Add terms to tune.
+    exclude: [rubber, getah, durian, musang king, poultry, floriculture, flower, mall, aquaponic,
+              real estate, estate agent, estate planning, property agent, hotel, sugar, cocoa, banana,
+              pineapple, nanas, tea estate, coffee, aquaculture]
+
+  sources:
+    - id: jobstreet_my
+      name: JobStreet Malaysia
+      type: seek
+      host: my.jobstreet.com
+      site_key: MY-Main
+      locale: en-MY
+      country: Malaysia
+      country_code: MY
+      keywords: ["palm oil", "oil palm", "kelapa sawit", "palm oil mill", "plantation estate"]
+      max_pages: 5
+      page_size: 100
+
+    - id: jobstreet_id
+      name: JobStreet Indonesia
+      type: seek
+      host: id.jobstreet.com
+      site_key: ID-Main
+      locale: id-ID
+      country: Indonesia
+      country_code: ID
+      keywords: ["sawit", "kelapa sawit", "pabrik kelapa sawit", "perkebunan sawit", "palm oil"]
+      max_pages: 6
+      page_size: 100
+
+    - id: jobsdb_th
+      name: JobsDB Thailand
+      type: seek
+      host: th.jobsdb.com
+      site_key: TH-Main
+      locale: en-TH
+      country: Thailand
+      country_code: TH
+      keywords: ["palm oil", "oil palm", "ปาล์ม"]
+      max_pages: 2
+      page_size: 100
+      enabled: false
+      note: "Returns HTTP 403 to automated requests (checked 25 Nov 2026). Thailand is covered via JSearch."
+
+    - &ct
+      id: computrabajo_co
+      name: Computrabajo Colombia
+      type: computrabajo
+      host: co.computrabajo.com
+      country: Colombia
+      keywords: [palma-de-aceite, palma-africana, planta-extractora]   # URL slugs: /trabajo-de-<slug>
+      max_pages: 4
+      trust_search: true       # results come from a palm-specific search, keep unless an exclude term hits
+    - {<<: *ct, id: computrabajo_pe, name: Computrabajo Peru,       host: pe.computrabajo.com, country: Peru,      keywords: [palma-aceitera, palma-de-aceite]}
+    - {<<: *ct, id: computrabajo_gt, name: Computrabajo Guatemala,  host: gt.computrabajo.com, country: Guatemala, keywords: [palma-africana, palma-de-aceite]}
+    - {<<: *ct, id: computrabajo_hn, name: Computrabajo Honduras,   host: hn.computrabajo.com, country: Honduras,  keywords: [palma-africana, palma-aceitera]}
+    - {<<: *ct, id: computrabajo_ec, name: Computrabajo Ecuador,    host: ec.computrabajo.com, country: Ecuador,   keywords: [palma-africana, palma-aceitera]}
+    - {<<: *ct, id: computrabajo_mx, name: Computrabajo Mexico,     host: mx.computrabajo.com, country: Mexico,    keywords: [palma-de-aceite, palma-africana]}
+    - {<<: *ct, id: computrabajo_cr, name: Computrabajo Costa Rica, host: cr.computrabajo.com, country: Costa Rica, keywords: [palma-aceitera, palma-africana]}
+
+    # Licensed aggregator for LinkedIn / Indeed / Glassdoor / career pages and countries with no scrapable board.
+    # Switches itself on when the repository secret JSEARCH_API_KEY exists. Runs once a day to stay within quota.
+    - id: jsearch
+      name: Google Jobs via JSearch
+      type: jsearch
+      requires_env: JSEARCH_API_KEY
+      min_hours_between_runs: 24
+      num_pages: 1
+      queries:
+        - {query: "palm oil plantation jobs in Malaysia",        country: Malaysia,         country_code: MY}
+        - {query: "lowongan kelapa sawit",                       country: Indonesia,        country_code: ID}
+        - {query: "palm oil jobs in Thailand",                   country: Thailand,         country_code: TH}
+        - {query: "oil palm plantation jobs in Papua New Guinea", country: Papua New Guinea, country_code: PG}
+        - {query: "palm oil plantation jobs in Nigeria",         country: Nigeria,          country_code: NG}
+        - {query: "oil palm jobs in Ghana",                      country: Ghana,            country_code: GH}
+        - {query: "palmier à huile emploi Côte d'Ivoire",        country: Ivory Coast,      country_code: CI}
+        - {query: "oil palm plantation jobs in Sierra Leone",    country: Sierra Leone,     country_code: SL}
+        - {query: "palm oil plantation jobs in India",           country: India,            country_code: IN}
+        - {query: "palm oil jobs in Sri Lanka",                  country: Sri Lanka,        country_code: LK}
+        - {query: "palma africana empleo Nicaragua",             country: Nicaragua,        country_code: NI}
+        - {query: "palm oil plantation jobs in Cameroon",        country: Cameroon,         country_code: CM}
+        - {query: "palm oil plantation jobs in Liberia",         country: Liberia,          country_code: LR}
+
+    - id: manual_jobs
+      name: OPW research desk (jobs)
+      type: manual_csv
+      path: manual/jobs.csv
+
+# --------------------------------------------------------------------------------------- PLANTATIONS
+plantations:
+  max_age_days: null                 # no age limit: a plantation stays up while its advert is live
+  missing_runs_before_removal: 12    # fallback only: absent from a COMPLETE sweep of its site for 12 runs
+                                     #   (3 days) AND its page could not be checked
+  verify:                            # adverts missing from a run's sweep get their own page opened
+    enabled: true
+    max_checks_per_run: 80
+    recheck_after_hours: 24          # a listing that is not in the sweep is re-checked at most daily
+    confirmations: 2                 # two checks in a row must agree before it is taken off
+    sold_markers: ["this property has been sold", "this listing has been sold", "property sold",
+                   "status: sold", "telah dijual", "sudah dijual", "sudah terjual", "vendido", "vendue"]
+    gone_markers: ["no longer available", "is no longer active", "ad has expired", "listing has expired",
+                   "ad has been removed", "listing not found", "tidak lagi tersedia", "iklan telah tamat",
+                   "ya no esta publicado", "ya no esta disponible", "n'est plus disponible"]
+  relevance:
+    palm: [sawit, palm, kelapa, palma, palmier, elaeis]
+    exclude: [durian, rumah teres, condo, apartment, shoplot]
+
+  sources:
+    - id: propertyguru_my_sale
+      name: PropertyGuru Malaysia (sale)
+      type: propertyguru
+      base_url: https://www.propertyguru.com.my/agricultural-land-for-sale
+      deal: sale
+      keywords: ["oil palm", "sawit", "palm oil plantation"]
+      max_pages: 60
+
+    - id: propertyguru_my_lease
+      name: PropertyGuru Malaysia (rent)
+      type: propertyguru
+      base_url: https://www.propertyguru.com.my/agricultural-land-for-rent
+      deal: lease
+      keywords: ["oil palm", "sawit"]
+      max_pages: 20
+
+    - id: mudah_my_sale
+      name: Mudah.my (sale)
+      type: mudah
+      base_url: https://www.mudah.my/malaysia/land-for-sale
+      deal: sale
+      keywords: ["sawit", "oil palm", "palm oil"]
+      max_pages: 25
+
+    - id: mudah_my_lease
+      name: Mudah.my (rent)
+      type: mudah
+      base_url: https://www.mudah.my/malaysia/land-for-rent
+      deal: lease
+      keywords: ["sawit", "oil palm"]
+      max_pages: 10
+
+    - id: manual_plantations
+      name: OPW research desk (plantations)
+      type: manual_csv
+      path: manual/plantations.csv

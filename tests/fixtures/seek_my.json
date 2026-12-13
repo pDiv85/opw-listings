@@ -1,0 +1,821 @@
+{
+"totalCount": 24,
+"data": [
+{
+"id": "96115504",
+"title": "Farm Supervisor",
+"companyName": "Musang Valley Plantation",
+"advertiser": {
+"description": "Musang Valley Plantation"
+},
+"listingDate": "2026-11-25T05:46:52Z",
+"salaryLabel": "RM 2,900 – RM 4,300 per month",
+"teaser": "Experienced farm supervisor who oversees daily operations, manages workers.",
+"workTypes": [
+"Full time"
+],
+"classifications": [
+{
+"classification": {
+"description": "Farming, Animals & Conservation"
+}
+}
+],
+"locations": [
+{
+"label": "Gua Musang, Kelantan",
+"countryCode": "MY",
+"seoHierarchy": [
+{
+"contextualName": "Gua Musang Kelantan"
+},
+{
+"contextualName": "Kelantan"
+}
+]
+}
+]
+},
+{
+"id": "96111163",
+"title": "Farm Crew",
+"companyName": "IOI City Mall",
+"advertiser": {
+"description": "IOI City Mall"
+},
+"listingDate": "2026-11-25T03:27:10Z",
+"salaryLabel": "",
+"teaser": "We are the largest  mall in Malaysia with multi-award winnings.",
+"workTypes": [
+"Full time"
+],
+"classifications": [
+{
+"classification": {
+"description": "Farming, Animals & Conservation"
+}
+}
+],
+"locations": [
+{
+"label": "Putrajaya",
+"countryCode": "MY",
+"seoHierarchy": [
+{
+"contextualName": "Putrajaya"
+}
+]
+}
+]
+},
+{
+"id": "96108291",
+"title": "Agriculture Operations & Logistics Coordinator (BANTING, SEL)",
+"companyName": "Mipo Plantations Sdn Bhd",
+"advertiser": {
+"description": "Mipo Plantations Sdn Bhd"
+},
+"listingDate": "2026-11-25T02:32:46Z",
+"salaryLabel": "RM 2,500 – RM 3,200 per month",
+"teaser": "LOGISTICS & OPERATIONS COORDINATOR (BANTING, SELANGOR)",
+"workTypes": [
+"Full time"
+],
+"classifications": [
+{
+"classification": {
+"description": "Manufacturing, Transport & Logistics"
+}
+}
+],
+"locations": [
+{
+"label": "Banting, Selangor",
+"countryCode": "MY",
+"seoHierarchy": [
+{
+"contextualName": "Banting Selangor"
+},
+{
+"contextualName": "Selangor"
+}
+]
+}
+]
+},
+{
+"id": "96098395",
+"title": "Sales executive",
+"companyName": "Lucky Garden Floriculture",
+"advertiser": {
+"description": "Lucky Garden Floriculture"
+},
+"listingDate": "2026-11-24T15:44:25Z",
+"salaryLabel": "RM 3,000 – RM 4,500 per month",
+"teaser": "Drive regional sales growth for organic fertiliser.",
+"workTypes": [
+"Full time"
+],
+"classifications": [
+{
+"classification": {
+"description": "Sales"
+}
+}
+],
+"locations": [
+{
+"label": "Gelang Patah, Johor",
+"countryCode": "MY",
+"seoHierarchy": [
+{
+"contextualName": "Gelang Patah Johor"
+},
+{
+"contextualName": "Johor"
+}
+]
+}
+]
+},
+{
+"id": "96086769",
+"title": "Plantation Field Supervisor",
+"companyName": "SINDIYAN PLANTATION Sdn Bhd",
+"advertiser": {
+"description": "SINDIYAN PLANTATION Sdn Bhd"
+},
+"listingDate": "2026-11-24T06:18:42Z",
+"salaryLabel": "",
+"teaser": "Working at the largest Musang King Farm in Malaysia!",
+"workTypes": [
+"Full time"
+],
+"classifications": [
+{
+"classification": {
+"description": "Farming, Animals & Conservation"
+}
+}
+],
+"locations": [
+{
+"label": "Lojing, Kelantan",
+"countryCode": "MY",
+"seoHierarchy": [
+{
+"contextualName": "Lojing Kelantan"
+},
+{
+"contextualName": "Kelantan"
+}
+]
+}
+]
+},
+{
+"id": "96085991",
+"title": "Sustainability Officer (Based in Palm Oil Estate)",
+"companyName": "Kuala Lumpur Kepong Berhad",
+"advertiser": {
+"description": "Kuala Lumpur Kepong Berhad"
+},
+"listingDate": "2026-11-24T05:52:14Z",
+"salaryLabel": "",
+"teaser": "Handle sustainability and OSH matters; willing to stay in estate.",
+"workTypes": [
+"Full time"
+],
+"classifications": [
+{
+"classification": {
+"description": "Farming, Animals & Conservation"
+}
+}
+],
+"locations": [
+{
+"label": "Paloh, Johor",
+"countryCode": "MY",
+"seoHierarchy": [
+{
+"contextualName": "Paloh Johor"
+},
+{
+"contextualName": "Johor"
+}
+]
+}
+]
+},
+{
+"id": "96081875",
+"title": "Field Conductor / Senior Field Conductor",
+"companyName": "Kwantas Corporation Berhad",
+"advertiser": {
+"description": "Kwantas Corporation Berhad"
+},
+"listingDate": "2026-11-24T03:47:35Z",
+"salaryLabel": "",
+"teaser": "Supervise and coordinate daily field work in oil palm estates.",
+"workTypes": [
+"Full time"
+],
+"classifications": [
+{
+"classification": {
+"description": "Farming, Animals & Conservation"
+}
+}
+],
+"locations": [
+{
+"label": "Lahad Datu District, Sabah",
+"countryCode": "MY",
+"seoHierarchy": [
+{
+"contextualName": "Lahad Datu District Sabah"
+},
+{
+"contextualName": "Sabah"
+}
+]
+}
+]
+},
+{
+"id": "96077441",
+"title": "Technical Sales Executive",
+"companyName": "Agrobridge (M)",
+"advertiser": {
+"description": "Agrobridge (M)"
+},
+"listingDate": "2026-11-24T02:00:02Z",
+"salaryLabel": "RM 2,499 – RM 3,700 per month",
+"teaser": "Required to service customers in given area, visiting agriculture retail shops and farms.",
+"workTypes": [
+"Full time"
+],
+"classifications": [
+{
+"classification": {
+"description": "Farming, Animals & Conservation"
+}
+}
+],
+"locations": [
+{
+"label": "Selangor",
+"countryCode": "MY",
+"seoHierarchy": [
+{
+"contextualName": "Selangor"
+}
+]
+}
+]
+},
+{
+"id": "96070669",
+"title": "Estate Manager",
+"companyName": "Sarawak Oil Palms Bhd",
+"advertiser": {
+"description": "Sarawak Oil Palms Bhd"
+},
+"listingDate": "2026-11-23T23:37:42Z",
+"salaryLabel": "",
+"teaser": "Overall management of estate operations, including harvesting and upkeep.",
+"workTypes": [
+"Full time"
+],
+"classifications": [
+{
+"classification": {
+"description": "Farming, Animals & Conservation"
+}
+}
+],
+"locations": [
+{
+"label": "Sarawak",
+"countryCode": "MY",
+"seoHierarchy": [
+{
+"contextualName": "Sarawak"
+}
+]
+}
+]
+},
+{
+"id": "96061760",
+"title": "Mill Maintenance Engineer or Assistant",
+"companyName": "Sarawak Oil Palms Bhd",
+"advertiser": {
+"description": "Sarawak Oil Palms Bhd"
+},
+"listingDate": "2026-11-23T09:08:57Z",
+"salaryLabel": "",
+"teaser": "Support mill maintenance and efficient palm oil production.",
+"workTypes": [
+"Full time"
+],
+"classifications": [
+{
+"classification": {
+"description": "Engineering"
+}
+}
+],
+"locations": [
+{
+"label": "Sarawak",
+"countryCode": "MY",
+"seoHierarchy": [
+{
+"contextualName": "Sarawak"
+}
+]
+}
+]
+},
+{
+"id": "96061701",
+"title": "Assistant Process Supervisor (Based at Palm Oil Mill)",
+"companyName": "Sarawak Oil Palms Bhd",
+"advertiser": {
+"description": "Sarawak Oil Palms Bhd"
+},
+"listingDate": "2026-11-23T09:06:17Z",
+"salaryLabel": "",
+"teaser": "Supervise palm oil mill production processes.",
+"workTypes": [
+"Full time"
+],
+"classifications": [
+{
+"classification": {
+"description": "Engineering"
+}
+}
+],
+"locations": [
+{
+"label": "Sarawak",
+"countryCode": "MY",
+"seoHierarchy": [
+{
+"contextualName": "Sarawak"
+}
+]
+}
+]
+},
+{
+"id": "96061370",
+"title": "Plant Operator",
+"companyName": "PGEO Group",
+"advertiser": {
+"description": "PGEO Group"
+},
+"listingDate": "2026-11-23T08:52:59Z",
+"salaryLabel": "RM 2,000 – RM 2,100 per month",
+"teaser": "Join Wilmar Agrifert as a Plant Operator in Pulau Indah.",
+"workTypes": [
+"Full time"
+],
+"classifications": [
+{
+"classification": {
+"description": "Manufacturing, Transport & Logistics"
+}
+}
+],
+"locations": [
+{
+"label": "Pulau Indah, Selangor",
+"countryCode": "MY",
+"seoHierarchy": [
+{
+"contextualName": "Pulau Indah Selangor"
+},
+{
+"contextualName": "Selangor"
+}
+]
+}
+]
+},
+{
+"id": "96059720",
+"title": "OPERATOR (MALAYSIA)",
+"companyName": "DXN Holdings Bhd",
+"advertiser": {
+"description": "DXN Holdings Bhd"
+},
+"listingDate": "2026-11-23T07:44:01Z",
+"salaryLabel": "",
+"teaser": "Work Location: Lot 618 (Aquaponic), Jitra",
+"workTypes": [
+"Full time"
+],
+"classifications": [
+{
+"classification": {
+"description": "Manufacturing, Transport & Logistics"
+}
+}
+],
+"locations": [
+{
+"label": "Jitra, Kedah",
+"countryCode": "MY",
+"seoHierarchy": [
+{
+"contextualName": "Jitra Kedah"
+},
+{
+"contextualName": "Kedah"
+}
+]
+}
+]
+},
+{
+"id": "96054410",
+"title": "Mandor (Rubber Plantation)",
+"companyName": null,
+"advertiser": {
+"description": "AKAR PRESTIJ SDN. BHD."
+},
+"listingDate": "2026-11-23T04:55:08Z",
+"salaryLabel": "",
+"teaser": "Lead rubber tapping operations.",
+"workTypes": [
+"Full time"
+],
+"classifications": [
+{
+"classification": {
+"description": "Farming, Animals & Conservation"
+}
+}
+],
+"locations": [
+{
+"label": "Gua Musang, Kelantan",
+"countryCode": "MY",
+"seoHierarchy": [
+{
+"contextualName": "Gua Musang Kelantan"
+},
+{
+"contextualName": "Kelantan"
+}
+]
+}
+]
+},
+{
+"id": "96054233",
+"title": "Mill Engineer",
+"companyName": "LCH Palm Oil Mill Sdn Bhd",
+"advertiser": {
+"description": "LCH Palm Oil Mill Sdn Bhd"
+},
+"listingDate": "2026-11-23T04:49:26Z",
+"salaryLabel": "RM 4,000 – RM 6,000 per month",
+"teaser": "Attractive remuneration package with performance bonus.",
+"workTypes": [
+"Full time"
+],
+"classifications": [
+{
+"classification": {
+"description": "Engineering"
+}
+}
+],
+"locations": [
+{
+"label": "Kunak District, Sabah",
+"countryCode": "MY",
+"seoHierarchy": [
+{
+"contextualName": "Kunak District Sabah"
+},
+{
+"contextualName": "Sabah"
+}
+]
+}
+]
+},
+{
+"id": "95733210",
+"title": "[February 2027] PROTEGE Programme - Innovation & Technology",
+"companyName": "SD Guthrie",
+"advertiser": {
+"description": "SD Guthrie"
+},
+"listingDate": "2026-11-23T01:50:29Z",
+"salaryLabel": "",
+"teaser": "PROTEGE Programme - Innovation & Technology",
+"workTypes": [
+"Full time"
+],
+"classifications": [
+{
+"classification": {
+"description": "Information & Communication Technology"
+}
+}
+],
+"locations": [
+{
+"label": "Selangor",
+"countryCode": "MY",
+"seoHierarchy": [
+{
+"contextualName": "Selangor"
+}
+]
+}
+]
+},
+{
+"id": "96015932",
+"title": "Senior Officer, Sustainability Engagement",
+"companyName": "Wilmar",
+"advertiser": {
+"description": "Wilmar"
+},
+"listingDate": "2026-11-20T04:11:47Z",
+"salaryLabel": "",
+"teaser": "Support delivery of content that brings our sustainability commitments to life.",
+"workTypes": [
+"Full time"
+],
+"classifications": [
+{
+"classification": {
+"description": "Consulting & Strategy"
+}
+}
+],
+"locations": [
+{
+"label": "Kuala Lumpur",
+"countryCode": "MY",
+"seoHierarchy": [
+{
+"contextualName": "Kuala Lumpur"
+}
+]
+}
+]
+},
+{
+"id": "96015459",
+"title": "Best Practice Engineer",
+"companyName": "Cargill",
+"advertiser": {
+"description": "Cargill"
+},
+"listingDate": "2026-11-20T03:57:01Z",
+"salaryLabel": "",
+"teaser": "Process Engineer from Palm Oil Refinery, Oleochemical plant are encouraged to apply.",
+"workTypes": [
+"Full time"
+],
+"classifications": [
+{
+"classification": {
+"description": "Engineering"
+}
+}
+],
+"locations": [
+{
+"label": "Pulau Indah, Selangor",
+"countryCode": "MY",
+"seoHierarchy": [
+{
+"contextualName": "Pulau Indah Selangor"
+},
+{
+"contextualName": "Selangor"
+}
+]
+}
+]
+},
+{
+"id": "96008505",
+"title": "FIELD AUDIT OFFICER (To be based at HQ, Miri)",
+"companyName": "Sarawak Plantation Agriculture Development",
+"advertiser": {
+"description": "Sarawak Plantation Agriculture Development"
+},
+"listingDate": "2026-11-20T00:16:17Z",
+"salaryLabel": "",
+"teaser": "Conduct full field audit inspections at all estates.",
+"workTypes": [
+"Full time"
+],
+"classifications": [
+{
+"classification": {
+"description": "Farming, Animals & Conservation"
+}
+}
+],
+"locations": [
+{
+"label": "Miri, Sarawak",
+"countryCode": "MY",
+"seoHierarchy": [
+{
+"contextualName": "Miri Sarawak"
+},
+{
+"contextualName": "Sarawak"
+}
+]
+}
+]
+},
+{
+"id": "95995565",
+"title": "Plant Engineer (Executive)",
+"companyName": "Johor Plantations Group Berhad",
+"advertiser": {
+"description": "Johor Plantations Group Berhad"
+},
+"listingDate": "2026-11-19T07:15:49Z",
+"salaryLabel": "",
+"teaser": "Field and nursery activities related to oil palm breeding.",
+"workTypes": [
+"Full time"
+],
+"classifications": [
+{
+"classification": {
+"description": "Engineering"
+}
+}
+],
+"locations": [
+{
+"label": "Kluang, Johor",
+"countryCode": "MY",
+"seoHierarchy": [
+{
+"contextualName": "Kluang Johor"
+},
+{
+"contextualName": "Johor"
+}
+]
+}
+]
+},
+{
+"id": "95994845",
+"title": "Audit Executive (Plantation Industry)",
+"companyName": "Kwantas Corporation Berhad",
+"advertiser": {
+"description": "Kwantas Corporation Berhad"
+},
+"listingDate": "2026-11-19T07:03:38Z",
+"salaryLabel": "",
+"teaser": "Internal audits across oil palm estates.",
+"workTypes": [
+"Full time"
+],
+"classifications": [
+{
+"classification": {
+"description": "Accounting"
+}
+}
+],
+"locations": [
+{
+"label": "Lahad Datu, Sabah",
+"countryCode": "MY",
+"seoHierarchy": [
+{
+"contextualName": "Lahad Datu Sabah"
+},
+{
+"contextualName": "Sabah"
+}
+]
+}
+]
+},
+{
+"id": "96016228",
+"title": "Sales & Marketing Manager",
+"companyName": "Hesbio Sdn Bhd",
+"advertiser": {
+"description": "Hesbio Sdn Bhd"
+},
+"listingDate": "2026-11-20T04:51:24Z",
+"salaryLabel": "RM 3,000 – RM 4,500 per month",
+"teaser": "Terajui jualan dan pemasaran input padi & sawit.",
+"workTypes": [
+"Full time"
+],
+"classifications": [
+{
+"classification": {
+"description": "Sales"
+}
+}
+],
+"locations": [
+{
+"label": "Kedah",
+"countryCode": "MY",
+"seoHierarchy": [
+{
+"contextualName": "Kedah"
+}
+]
+}
+]
+},
+{
+"id": "96033847",
+"title": "Trading Manager (Representative, Malaysia Office)",
+"companyName": "Elitez Group",
+"advertiser": {
+"description": "Elitez Group"
+},
+"listingDate": "2026-11-21T02:11:13Z",
+"salaryLabel": "",
+"teaser": "Lead commodity trading growth and government relations.",
+"workTypes": [
+"Full time"
+],
+"classifications": [
+{
+"classification": {
+"description": "Banking & Financial Services"
+}
+}
+],
+"locations": [
+{
+"label": "Kuala Lumpur City Centre, Kuala Lumpur",
+"countryCode": "MY",
+"seoHierarchy": [
+{
+"contextualName": "Kuala Lumpur City Centre Kuala Lumpur"
+},
+{
+"contextualName": "Kuala Lumpur"
+}
+]
+}
+]
+},
+{
+"id": "90000001",
+"title": "Assistant Manager (Old ad)",
+"companyName": "Felda",
+"advertiser": {
+"description": "Felda"
+},
+"listingDate": "2026-10-01T02:00:00Z",
+"salaryLabel": "",
+"teaser": "Oil palm estate.",
+"workTypes": [
+"Full time"
+],
+"classifications": [
+{
+"classification": {
+"description": "Farming, Animals & Conservation"
+}
+}
+],
+"locations": [
+{
+"label": "Kuantan, Pahang",
+"countryCode": "MY",
+"seoHierarchy": [
+{
+"contextualName": "Kuantan Pahang"
+},
+{
+"contextualName": "Pahang"
+}
+]
+}
+]
+}
+]
+}

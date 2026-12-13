@@ -1,0 +1,564 @@
+<!--
+  OPW Listings — Plantation Jobs & Plantations for Sale/Lease
+  Paste into a WordPress "Custom HTML" block (or Elementor HTML widget) on a subscriber-only page,
+  or let the OPW Listings Gate plugin output it with the [opw_listings] shortcode (recommended:
+  the plugin hides the data from non-subscribers too). Edit the CONFIG block below; nothing else.
+-->
+<div id="opw-listings" class="opwl" data-tab="jobs">
+  <div class="opwl-tabs" role="tablist">
+    <button type="button" role="tab" class="opwl-tab" data-tab="jobs" aria-selected="true">Plantation Jobs</button>
+    <button type="button" role="tab" class="opwl-tab" data-tab="plantations" aria-selected="false">Plantations for Sale / Lease</button>
+  </div>
+
+  <form class="opwl-search" autocomplete="off" onsubmit="return false">
+    <div class="opwl-qrow">
+      <label class="opwl-sr" for="opwl-q">Keyword search</label>
+      <input id="opwl-q" class="opwl-q" type="search" placeholder='e.g. mill manager sabah · "estate manager" -assistant · sawit OR palma' />
+      <button type="button" class="opwl-btn opwl-help-btn" aria-expanded="false" aria-controls="opwl-help">Search tips</button>
+      <button type="button" class="opwl-btn opwl-reset">Clear all</button>
+    </div>
+    <div id="opwl-help" class="opwl-help" hidden>
+      <b>Words</b> are all required: <code>mill engineer sabah</code> ·
+      <b>Exact phrase</b>: <code>"estate manager"</code> ·
+      <b>Exclude</b>: <code>-assistant</code> ·
+      <b>Either</b>: <code>harvester OR mandor</code> ·
+      <b>One field only</b>: <code>company:wilmar</code>, <code>title:agronomist</code>, <code>location:lahad</code>, <code>source:mudah</code>.
+      Related Malay, Indonesian and Spanish terms are matched automatically (mill → kilang / pabrik / extractora) unless you untick the box.
+    </div>
+    <button type="button" class="opwl-btn opwl-ftoggle" aria-expanded="false">Filters &amp; sorting</button>
+    <div class="opwl-filters"></div>
+  </form>
+
+  <div class="opwl-summary" aria-live="polite"></div>
+  <div class="opwl-results"></div>
+  <nav class="opwl-pager" aria-label="Results pages"></nav>
+  <div class="opwl-foot"></div>
+</div>
+
+<style>
+#opw-listings{--opwl-brand:#1f5e3b;--opwl-brand-2:#2f7d52;--opwl-accent:#b8860b;--opwl-ink:#1d2421;--opwl-muted:#5c6b63;
+  --opwl-line:#dfe6e1;--opwl-soft:#f4f7f5;--opwl-bg:#ffffff;--opwl-new:#c0392b;
+  font-size:15px;line-height:1.45;color:var(--opwl-ink);max-width:1180px;margin:0 auto}
+#opw-listings *{box-sizing:border-box}
+#opw-listings .opwl-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#opw-listings .opwl-tabs{display:flex;gap:6px;border-bottom:2px solid var(--opwl-brand);margin-bottom:14px;flex-wrap:wrap}
+#opw-listings .opwl-tab{appearance:none;border:1px solid var(--opwl-line);border-bottom:none;background:var(--opwl-soft);
+  color:var(--opwl-ink)!important;padding:10px 18px;font:inherit;font-weight:600;border-radius:8px 8px 0 0;cursor:pointer}
+#opw-listings .opwl-tab[aria-selected="true"]{background:var(--opwl-brand);color:#fff!important;border-color:var(--opwl-brand)}
+#opw-listings .opwl-qrow{display:flex;gap:8px;flex-wrap:wrap}
+#opw-listings .opwl-q{flex:1 1 320px;min-width:0;padding:11px 14px;font:inherit;border:1px solid #b9c6bf;border-radius:8px;background:#fff;color:var(--opwl-ink)}
+#opw-listings .opwl-q:focus,#opw-listings select:focus,#opw-listings input:focus{outline:2px solid var(--opwl-brand-2);outline-offset:1px}
+#opw-listings .opwl-btn{appearance:none;font:inherit;font-size:14px;padding:9px 14px;border-radius:8px;border:1px solid var(--opwl-line);
+  background:#fff;color:var(--opwl-ink)!important;cursor:pointer}
+#opw-listings .opwl-btn:hover{border-color:var(--opwl-brand-2)}
+#opw-listings .opwl-help{margin:8px 0 0;padding:10px 12px;background:var(--opwl-soft);border-radius:8px;font-size:14px;color:var(--opwl-muted)}
+#opw-listings code{background:#fff;border:1px solid var(--opwl-line);padding:0 5px;border-radius:4px;font-size:13px;color:var(--opwl-ink)}
+#opw-listings .opwl-filters{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px 12px;margin:14px 0 6px}
+#opw-listings .opwl-f label{display:block;font-size:13px;font-weight:600;color:var(--opwl-muted);margin-bottom:3px}
+#opw-listings .opwl-f select,#opw-listings .opwl-f input[type=number]{width:100%;padding:8px 9px;font:inherit;font-size:14px;border:1px solid #c5d0ca;border-radius:7px;background:#fff;color:var(--opwl-ink)}
+#opw-listings .opwl-f select:disabled{background:var(--opwl-soft);color:#9aa8a0}
+#opw-listings .opwl-f.opwl-pair .opwl-pair-in{display:flex;gap:6px}
+#opw-listings .opwl-check{display:flex;align-items:center;gap:7px;font-size:14px;padding-top:22px;color:var(--opwl-ink)}
+#opw-listings .opwl-summary{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin:12px 0 8px;font-size:14px;color:var(--opwl-muted)}
+#opw-listings .opwl-summary b{color:var(--opwl-ink)}
+#opw-listings .opwl-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--opwl-line)}
+#opw-listings .opwl-item{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:12px 6px;border-bottom:1px solid var(--opwl-line)}
+#opw-listings .opwl-item:hover{background:var(--opwl-soft)}
+#opw-listings .opwl-title{font-size:16px;font-weight:700;margin:0;line-height:1.3}
+#opw-listings .opwl-title a{color:var(--opwl-brand)!important;text-decoration:none}
+#opw-listings .opwl-title a:hover{text-decoration:underline}
+#opw-listings .opwl-meta{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--opwl-muted)}
+#opw-listings .opwl-meta .opwl-strong{color:var(--opwl-ink);font-weight:600}
+#opw-listings .opwl-side{text-align:right;font-size:14px;color:var(--opwl-muted);white-space:nowrap}
+#opw-listings .opwl-price{font-size:16px;font-weight:700;color:var(--opwl-ink)}
+#opw-listings .opwl-chip{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--opwl-soft);border:1px solid var(--opwl-line);color:var(--opwl-muted);vertical-align:2px}
+#opw-listings .opwl-chip.opwl-new{background:var(--opwl-new);border-color:var(--opwl-new);color:#fff}
+#opw-listings .opwl-chip.opwl-sale{background:#e7f2ec;border-color:#b9d8c6;color:var(--opwl-brand)}
+#opw-listings .opwl-chip.opwl-lease{background:#fbf3e0;border-color:#ecd8a5;color:#7a5a00}
+#opw-listings .opwl-live{color:var(--opwl-brand-2);font-size:13px}
+#opw-listings .opwl-also{font-size:13px;color:var(--opwl-muted)}
+#opw-listings .opwl-also a{color:var(--opwl-muted)!important}
+#opw-listings mark{background:#fff2b3;color:inherit;padding:0 1px}
+#opw-listings .opwl-pager{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:18px 0 6px}
+#opw-listings .opwl-pager button{min-width:40px;font:inherit;font-size:14px;padding:7px 11px;border-radius:7px;border:1px solid var(--opwl-line);background:#fff;color:var(--opwl-ink)!important;cursor:pointer}
+#opw-listings .opwl-pager button[aria-current="page"]{background:var(--opwl-brand);border-color:var(--opwl-brand);color:#fff!important}
+#opw-listings .opwl-pager button:disabled{opacity:.45;cursor:default}
+#opw-listings .opwl-note{margin:10px 0;padding:10px 12px;border-left:4px solid var(--opwl-accent);background:#fdf8ea;font-size:14px}
+#opw-listings .opwl-empty{padding:30px 10px;text-align:center;color:var(--opwl-muted)}
+#opw-listings .opwl-foot{font-size:13px;color:var(--opwl-muted);margin-top:14px;border-top:1px solid var(--opwl-line);padding-top:10px}
+#opw-listings .opwl-foot details summary{cursor:pointer}
+#opw-listings .opwl-foot table{border-collapse:collapse;margin-top:6px;font-size:13px}
+#opw-listings .opwl-foot td,#opw-listings .opwl-foot th{padding:3px 10px 3px 0;text-align:left;color:var(--opwl-muted)}
+#opw-listings .opwl-ftoggle{display:none;margin-top:10px;width:100%}
+@media (max-width:640px){
+  #opw-listings .opwl-ftoggle{display:block}
+  #opw-listings .opwl-filters{display:none}
+  #opw-listings.opwl-fopen .opwl-filters{display:grid}
+  #opw-listings .opwl-item{grid-template-columns:1fr}
+  #opw-listings .opwl-side{text-align:left;white-space:normal}
+  #opw-listings .opwl-filters{grid-template-columns:1fr 1fr}
+}
+</style>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ============================== CONFIG ============================== */
+  var CONFIG = Object.assign({
+    // Public repository: raw GitHub URLs (refresh within ~5 minutes of each run)
+    jobsUrl: "https://raw.githubusercontent.com/YOUR-GITHUB-ORG/opw-listings/main/data/jobs.json",
+    plantationsUrl: "https://raw.githubusercontent.com/YOUR-GITHUB-ORG/opw-listings/main/data/plantations.json",
+    restNonce: null,               // set automatically by the WordPress plugin
+    subscribeUrl: "/subscribe/",   // shown if the data endpoint refuses a non-subscriber
+    pageSizes: [25, 50, 100],
+    defaultPageSize: 100,
+    maxPages: 10,
+    windowDays: 30,                // jobs only; plantations stay while their advert is live
+    timeZone: "Asia/Kuala_Lumpur"
+  }, window.OPW_LISTINGS_CONFIG || {});
+  /* ==================================================================== */
+
+  var root = document.getElementById("opw-listings");
+  if (!root || root.dataset.ready) return;
+  root.dataset.ready = "1";
+
+  var $ = function (sel, el) { return (el || root).querySelector(sel); };
+  var DAY = 864e5;
+  var data = { jobs: null, plantations: null };
+  var state = { tab: "jobs", q: "", page: 1, size: CONFIG.defaultPageSize, f: {} };
+
+  var SYN = [ // related terms, matched when "related terms" is ticked
+    ["mill", "kilang", "pabrik", "pks", "pom", "extractora", "planta extractora", "usine"],
+    ["estate", "ladang", "kebun", "afdeling", "plantation", "perkebunan", "finca", "hacienda", "plantacion"],
+    ["manager", "pengurus", "manajer", "gerente", "jefe", "directeur"],
+    ["assistant", "asisten", "penolong", "asistente", "auxiliar"],
+    ["engineer", "jurutera", "insinyur", "ingeniero", "engineering"],
+    ["harvester", "penuai", "pemanen", "cosechero", "harvesting"],
+    ["supervisor", "penyelia", "mandor", "supervisor", "capataz"],
+    ["agronomist", "agronomi", "agronomo", "agronomy", "agronome"],
+    ["palm", "sawit", "kelapa sawit", "palma", "palmier", "oil palm", "palm oil"],
+    ["land", "tanah", "lahan", "terreno"],
+    ["sale", "jual", "dijual", "venta"],
+    ["lease", "sewa", "rent", "alquiler", "arriendo"],
+    ["driver", "pemandu", "sopir", "conductor"],
+    ["mechanic", "mekanik", "mecanico"],
+    ["clerk", "kerani", "krani", "admin"],
+    ["nursery", "tapak semaian", "pembibitan", "vivero"]
+  ];
+
+  /* ---------------------------- helpers ---------------------------- */
+  function fold(s) { return String(s == null ? "" : s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function num(v) { var n = parseFloat(v); return isNaN(n) ? null : n; }
+  function fmtNum(n, d) { return n == null ? "" : Number(n).toLocaleString("en-GB", { maximumFractionDigits: d == null ? 0 : d }); }
+  function money(cur, n) {
+    if (n == null) return "";
+    var sym = { MYR: "RM ", IDR: "Rp ", USD: "US$ ", THB: "฿", PGK: "K ", NGN: "₦", COP: "COP ", PEN: "S/ ", GTQ: "Q ", HNL: "L ", INR: "₹" }[cur] || ((cur || "") + " ");
+    var big = n >= 1e6 ? fmtNum(n / 1e6, n >= 1e8 ? 0 : 2) + " million" : fmtNum(n);
+    return sym + big;
+  }
+  function ago(iso) {
+    var t = Date.parse(iso); if (isNaN(t)) return "";
+    var h = (Date.now() - t) / 36e5;
+    if (h < 1) return "just now";
+    if (h < 24) return Math.floor(h) + (Math.floor(h) === 1 ? " hour ago" : " hours ago");
+    var d = Math.floor(h / 24);
+    return d === 1 ? "yesterday" : d + " days ago";
+  }
+  function onMarket(iso) {
+    var d = Math.floor((Date.now() - Date.parse(iso)) / DAY);
+    if (isNaN(d)) return "";
+    if (d < 1) return "new today";
+    if (d < 60) return d + (d === 1 ? " day" : " days") + " on the market";
+    return Math.round(d / 30.4) + " months on the market";
+  }
+  function dateLabel(iso) {
+    var t = new Date(iso); if (isNaN(t)) return "";
+    return t.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: CONFIG.timeZone });
+  }
+  function dateTimeLabel(iso) {
+    var t = new Date(iso); if (isNaN(t)) return "";
+    return t.toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: CONFIG.timeZone }) + " MYT";
+  }
+  function uniqCount(items, key) {
+    var m = {}; items.forEach(function (i) { var v = i[key]; if (v) m[v] = (m[v] || 0) + 1; });
+    return Object.keys(m).sort(function (a, b) { return a.localeCompare(b); }).map(function (k) { return [k, m[k]]; });
+  }
+  function hasStates(country) { return country === "Malaysia" || country === "Indonesia"; }
+
+  /* ---------------------------- search ---------------------------- */
+  var FIELDS = {
+    jobs: { title: ["title"], company: ["company"], location: ["location", "state", "district", "country"], source: ["source_name"], salary: ["salary_text"] },
+    plantations: { title: ["title"], location: ["location", "state", "district", "country"], source: ["source_name"], agent: ["agent"], tenure: ["tenure"] }
+  };
+  function expand(term, related) {
+    if (!related) return [term];
+    for (var i = 0; i < SYN.length; i++) {
+      for (var j = 0; j < SYN[i].length; j++) {
+        if (SYN[i][j] === term) return SYN[i];
+      }
+    }
+    return [term];
+  }
+  function parseQuery(q, related) {
+    // returns array of OR-groups; each group = list of {neg, field, alts[]}
+    return q.split(/\s+OR\s+|\s*\|\s*/).map(function (part) {
+      var out = [], re = /(-)?(?:(\w+):)?(?:"([^"]+)"|(\S+))/g, m;
+      while ((m = re.exec(part))) {
+        var phrase = m[3] != null;
+        var raw = fold(phrase ? m[3] : m[4]).trim();
+        if (!raw || raw === "-") continue;
+        var field = m[2] ? fold(m[2]) : null;
+        out.push({ neg: !!m[1], field: field, alts: (phrase || m[1]) ? [raw] : expand(raw, related) });
+      }
+      return out;
+    }).filter(function (g) { return g.length; });
+  }
+  function hayFor(item, field) {
+    var f = FIELDS[state.tab];
+    if (field && f[field]) return " " + f[field].map(function (k) { return fold(item[k]); }).join(" ") + " ";
+    return item._hay;
+  }
+  function wordHit(hay, alt) {
+    // whole-word-ish match: start of word, any ending (so "plant" finds "plantation" but "oil" not "soil")
+    var i = hay.indexOf(alt);
+    while (i !== -1) {
+      if (i === 0 || /[^a-z0-9]/.test(hay.charAt(i - 1))) return true;
+      i = hay.indexOf(alt, i + 1);
+    }
+    return false;
+  }
+  function matches(item, groups) {
+    if (!groups.length) return true;
+    return groups.some(function (g) {
+      return g.every(function (t) {
+        var hay = hayFor(item, t.field);
+        var hit = t.alts.some(function (a) { return wordHit(hay, a); });
+        return t.neg ? !hit : hit;
+      });
+    });
+  }
+  function highlightTerms(groups) {
+    var terms = [];
+    groups.forEach(function (g) { g.forEach(function (t) { if (!t.neg && (!t.field || t.field === "title")) terms = terms.concat(t.alts); }); });
+    return terms.filter(function (t) { return t.length > 1; }).sort(function (a, b) { return b.length - a.length; });
+  }
+  function highlight(text, terms) {
+    var s = esc(text);
+    if (!terms.length) return s;
+    var folded = fold(text), marks = [];
+    terms.forEach(function (t) {
+      var i = folded.indexOf(t);
+      while (i !== -1) {
+        if (i === 0 || /[^a-z0-9]/.test(folded.charAt(i - 1))) marks.push([i, i + t.length]);
+        i = folded.indexOf(t, i + 1);
+      }
+    });
+    if (!marks.length || folded.length !== String(text).length) return s;
+    marks.sort(function (a, b) { return a[0] - b[0]; });
+    var out = "", pos = 0;
+    marks.forEach(function (m) { if (m[0] >= pos) { out += esc(text.slice(pos, m[0])) + "<mark>" + esc(text.slice(m[0], m[1])) + "</mark>"; pos = m[1]; } });
+    return out + esc(text.slice(pos));
+  }
+
+  /* ---------------------------- filters UI ---------------------------- */
+  var FILTERS = {
+    jobs: [
+      { key: "country", label: "Country", type: "facet" },
+      { key: "state", label: "State / province", type: "facet", dependsOn: "country" },
+      { key: "district", label: "District", type: "facet", dependsOn: "state" },
+      { key: "source_name", label: "Source", type: "facet" },
+      { key: "days", label: "Posted within", type: "days" },
+      { key: "sort", label: "Sort by", type: "sort", options: [["new", "Newest first"], ["old", "Oldest first"], ["salary", "Highest salary"], ["title", "Job title A–Z"], ["company", "Company A–Z"]] },
+      { key: "salary_only", label: "Salary shown only", type: "check" },
+      { key: "related", label: "Match related terms", type: "check", def: true }
+    ],
+    plantations: [
+      { key: "deal", label: "Sale or lease", type: "select", options: [["", "Sale & lease"], ["sale", "For sale"], ["lease", "For lease / rent"]] },
+      { key: "country", label: "Country", type: "facet" },
+      { key: "state", label: "State / province", type: "facet", dependsOn: "country" },
+      { key: "district", label: "District", type: "facet", dependsOn: "state" },
+      { key: "tenure", label: "Tenure", type: "facet" },
+      { key: "acres", label: "Size (acres)", type: "range" },
+      { key: "price", label: "Price (listing currency)", type: "range" },
+      { key: "days", label: "First listed", type: "days" },
+      { key: "sort", label: "Sort by", type: "sort", options: [["new", "Newest first"], ["old", "Longest on the market"], ["price_asc", "Price: low to high"], ["price_desc", "Price: high to low"], ["size_desc", "Size: largest first"], ["size_asc", "Size: smallest first"], ["ppa", "Price per acre: lowest"]] },
+      { key: "palm_title", label: "Oil palm named in title", type: "check" },
+      { key: "related", label: "Match related terms", type: "check", def: true }
+    ]
+  };
+  var DAYS = {
+    jobs: [["", "Last " + CONFIG.windowDays + " days"], ["1", "Last 24 hours"], ["3", "Last 3 days"], ["7", "Last 7 days"], ["14", "Last 14 days"]],
+    plantations: [["", "Any time (all live listings)"], ["7", "Last 7 days"], ["30", "Last 30 days"], ["90", "Last 90 days"], ["180", "Last 6 months"]]
+  };
+
+  function f(key) { var v = state.f[key]; if (v === undefined) { var d = FILTERS[state.tab].filter(function (x) { return x.key === key; })[0]; return d && d.def ? true : ""; } return v; }
+
+  function buildFilters() {
+    var items = data[state.tab] ? data[state.tab].items : [];
+    var host = $(".opwl-filters");
+    host.innerHTML = "";
+    FILTERS[state.tab].forEach(function (def) {
+      var box = document.createElement("div");
+      box.className = "opwl-f";
+      var id = "opwl-" + state.tab + "-" + def.key;
+      if (def.type === "check") {
+        box.innerHTML = '<label class="opwl-check"><input type="checkbox" id="' + id + '"' + (f(def.key) ? " checked" : "") + "> " + esc(def.label) + "</label>";
+        box.querySelector("input").addEventListener("change", function (e) { state.f[def.key] = e.target.checked; state.page = 1; render(); });
+      } else if (def.type === "range") {
+        box.className += " opwl-pair";
+        var v = f(def.key) || [];
+        box.innerHTML = '<label for="' + id + '-min">' + esc(def.label) + '</label><div class="opwl-pair-in"><input type="number" min="0" id="' + id + '-min" placeholder="Min" value="' + esc(v[0] || "") + '"><input type="number" min="0" id="' + id + '-max" placeholder="Max" aria-label="' + esc(def.label) + ' maximum" value="' + esc(v[1] || "") + '"></div>';
+        var ins = box.querySelectorAll("input");
+        var onRange = function () { state.f[def.key] = [ins[0].value, ins[1].value]; state.page = 1; render(); };
+        ins[0].addEventListener("input", debounce(onRange, 250)); ins[1].addEventListener("input", debounce(onRange, 250));
+      } else {
+        var opts = [];
+        if (def.type === "facet") {
+          var pool = items, enabled = true;
+          if (def.dependsOn) {
+            var parent = f(def.dependsOn);
+            if (def.key === "state") enabled = hasStates(parent);
+            if (def.key === "district") enabled = !!parent && parent !== "Other / unspecified";
+            pool = items.filter(function (i) { return i[def.dependsOn] === parent && (def.key !== "district" || i.country === f("country") || !f("country")); });
+          }
+          opts = [["", enabled ? "All" : (def.key === "state" ? "Malaysia or Indonesia first" : "Choose a state first")]]
+            .concat(enabled ? uniqCount(pool, def.key).map(function (p) { return [p[0], p[0] + " (" + p[1] + ")"]; }) : []);
+          box.innerHTML = '<label for="' + id + '">' + esc(def.label) + '</label><select id="' + id + '"' + (enabled ? "" : " disabled") + "></select>";
+        } else {
+          opts = def.type === "days" ? DAYS[state.tab] : def.options;
+          box.innerHTML = '<label for="' + id + '">' + esc(def.label) + '</label><select id="' + id + '"></select>';
+        }
+        var sel = box.querySelector("select");
+        var cur = f(def.key) || (def.type === "sort" ? def.options[0][0] : "");
+        opts.forEach(function (o) { var op = document.createElement("option"); op.value = o[0]; op.textContent = o[1]; if (String(o[0]) === String(cur)) op.selected = true; sel.appendChild(op); });
+        sel.addEventListener("change", function (e) {
+          state.f[def.key] = e.target.value;
+          if (def.key === "country") { state.f.state = ""; state.f.district = ""; }
+          if (def.key === "state") { state.f.district = ""; }
+          state.page = 1;
+          if (def.type === "facet") buildFilters();
+          render();
+        });
+      }
+      host.appendChild(box);
+    });
+    var pageBox = document.createElement("div");
+    pageBox.className = "opwl-f";
+    pageBox.innerHTML = '<label for="opwl-size">Per page</label><select id="opwl-size">' + CONFIG.pageSizes.map(function (s) { return '<option value="' + s + '"' + (s === state.size ? " selected" : "") + ">" + s + "</option>"; }).join("") + "</select>";
+    pageBox.querySelector("select").addEventListener("change", function (e) { state.size = +e.target.value; state.page = 1; render(); });
+    host.appendChild(pageBox);
+  }
+
+  function debounce(fn, ms) { var t; return function () { var a = arguments; clearTimeout(t); t = setTimeout(function () { fn.apply(null, a); }, ms); }; }
+
+  /* ---------------------------- filtering ---------------------------- */
+  function filtered() {
+    var d = data[state.tab]; if (!d) return [];
+    var now = Date.now(), win = state.tab === "jobs" ? now - CONFIG.windowDays * DAY : -Infinity;
+    var groups = parseQuery(state.q, !!f("related"));
+    var days = +f("days") || 0, since = days ? now - days * DAY : win;
+    var rows = d.items.filter(function (i) {
+      if (!(i._t >= since)) return false;
+      if (f("country") && i.country !== f("country")) return false;
+      if (f("state") && i.state !== f("state")) return false;
+      if (f("district") && i.district !== f("district")) return false;
+      if (state.tab === "jobs") {
+        if (f("source_name") && i.source_name !== f("source_name")) return false;
+        if (f("salary_only") && i.salary_min == null) return false;
+      } else {
+        if (f("deal") && i.deal !== f("deal")) return false;
+        if (f("tenure") && i.tenure !== f("tenure")) return false;
+        if (f("palm_title") && i.palm_signal !== "title") return false;
+        var s = f("acres") || [], p = f("price") || [];
+        if (num(s[0]) != null && !(i.area_acres >= num(s[0]))) return false;
+        if (num(s[1]) != null && !(i.area_acres <= num(s[1]))) return false;
+        if (num(p[0]) != null && !(i.price >= num(p[0]))) return false;
+        if (num(p[1]) != null && !(i.price <= num(p[1]))) return false;
+      }
+      return matches(i, groups);
+    });
+    var sort = f("sort") || "new";
+    var by = {
+      "new": function (a, b) { return b._t - a._t; },
+      "old": function (a, b) { return a._t - b._t; },
+      salary: function (a, b) { return (b.salary_max || b.salary_min || -1) - (a.salary_max || a.salary_min || -1) || b._t - a._t; },
+      title: function (a, b) { return String(a.title).localeCompare(b.title); },
+      company: function (a, b) { return String(a.company).localeCompare(b.company); },
+      price_asc: function (a, b) { return (a.price == null) - (b.price == null) || a.price - b.price; },
+      price_desc: function (a, b) { return (a.price == null) - (b.price == null) || b.price - a.price; },
+      size_desc: function (a, b) { return (a.area_acres == null) - (b.area_acres == null) || b.area_acres - a.area_acres; },
+      size_asc: function (a, b) { return (a.area_acres == null) - (b.area_acres == null) || a.area_acres - b.area_acres; },
+      ppa: function (a, b) { return (a.price_per_acre == null) - (b.price_per_acre == null) || a.price_per_acre - b.price_per_acre; }
+    }[sort] || function () { return 0; };
+    return { rows: rows.sort(by), groups: groups };
+  }
+
+  /* ---------------------------- rendering ---------------------------- */
+  function jobRow(i, hl) {
+    var isNew = Date.now() - Date.parse(i.first_seen) < 2 * DAY;
+    var loc = place(i, !hasStates(i.country) || !i.district);
+    var also = (i.also_listed || []).map(function (a) { return '<a href="' + esc(a.url) + '" target="_blank" rel="noopener nofollow">' + esc(a.source_name) + "</a>"; });
+    return '<li class="opwl-item"><div>' +
+      '<h3 class="opwl-title"><a href="' + esc(i.url) + '" target="_blank" rel="noopener nofollow">' + highlight(i.title, hl) + "</a> " + (isNew ? '<span class="opwl-chip opwl-new">New</span>' : "") + "</h3>" +
+      '<div class="opwl-meta"><span class="opwl-strong">' + esc(i.company) + "</span><span>📍 " + esc(loc) + "</span>" +
+      (i.employment_type ? "<span>" + esc(i.employment_type) + "</span>" : "") + "</div>" +
+      (also.length ? '<div class="opwl-also">Also advertised on ' + also.join(", ") + "</div>" : "") +
+      '</div><div class="opwl-side"><div class="opwl-price">' + esc(i.salary_min != null ? i.salary_text : "Salary not disclosed") + "</div>" +
+      '<div title="' + esc(dateLabel(i.listed_date)) + '">' + esc(ago(i.listed_date)) + " · " + esc(dateLabel(i.listed_date)) + "</div>" +
+      '<div><span class="opwl-chip">' + esc(srcName(i.source_name)) + "</span></div></div></li>";
+  }
+  function plantationRow(i, hl) {
+    var isNew = Date.now() - Date.parse(i.first_seen) < 2 * DAY;
+    var loc = place(i, true);
+    var size = i.area_acres ? fmtNum(i.area_acres, i.area_acres < 10 ? 2 : 0) + " acres (" + fmtNum(i.area_ha, i.area_ha < 10 ? 2 : 0) + " ha)" : "Size not stated";
+    var perMonth = i.deal === "lease" && /mo|month|bulan/i.test(i.price_text || "");
+    var price = i.price ? money(i.currency, i.price) + (perMonth ? " / month" : "") : (i.price_text || "Price on request");
+    var also = (i.also_listed || []).map(function (a) { return '<a href="' + esc(a.url) + '" target="_blank" rel="noopener nofollow">' + esc(a.source_name) + "</a>"; });
+    return '<li class="opwl-item"><div>' +
+      '<h3 class="opwl-title"><a href="' + esc(i.url) + '" target="_blank" rel="noopener nofollow">' + highlight(i.title, hl) + "</a> " +
+      '<span class="opwl-chip opwl-' + esc(i.deal) + '">' + (i.deal === "lease" ? "Lease" : "Sale") + "</span> " + (isNew ? '<span class="opwl-chip opwl-new">New</span>' : "") + "</h3>" +
+      '<div class="opwl-meta"><span class="opwl-strong">📍 ' + esc(loc) + "</span><span>" + esc(size) + "</span>" + (i.tenure ? "<span>" + esc(i.tenure) + "</span>" : "") +
+      (i.agent ? "<span>" + esc(i.agent) + (i.agent_licence ? " (" + esc(i.agent_licence) + ")" : "") + "</span>" : "") + "</div>" +
+      (also.length ? '<div class="opwl-also">Also advertised on ' + also.join(", ") + "</div>" : "") +
+      '</div><div class="opwl-side"><div class="opwl-price">' + esc(price) + "</div>" +
+      (i.price_basis ? "<div>" + esc(i.price_basis) + "</div>" : "") +
+      (i.price_per_acre ? "<div>" + esc(money(i.currency, i.price_per_acre)) + " / acre</div>" : "") +
+      "<div>Listed " + esc(dateLabel(i.listed_date)) + " (" + esc(onMarket(i.listed_date)) + ")</div>" +
+      (i.last_checked ? '<div class="opwl-live">● Live on source ' + esc(ago(i.last_checked)) + "</div>" : "") +
+      '<div><span class="opwl-chip">' + esc(srcName(i.source_name)) + "</span></div></div></li>";
+  }
+  function place(i, withLocation) {
+    // "Lahad Datu, Sabah, Malaysia" without repeating parts already in the location text
+    var parts = withLocation && i.location ? [i.location] : [i.district];
+    [hasStates(i.country) ? i.state : null, i.country].forEach(function (p) {
+      if (p && p !== "Other / unspecified" && fold(parts.join(" ")).indexOf(fold(p)) < 0) parts.push(p);
+    });
+    return parts.filter(Boolean).join(", ");
+  }
+  function srcName(n) { return String(n || "").replace(/\s*\((sale|rent|jobs|plantations)\)$/i, ""); }
+  function uniq(a) { var s = {}, out = []; a.forEach(function (x) { var k = fold(x); if (!s[k]) { s[k] = 1; out.push(x); } }); return out; }
+
+  function render() {
+    syncHash();
+    var d = data[state.tab], res = $(".opwl-results"), pager = $(".opwl-pager"), sum = $(".opwl-summary");
+    if (!d) { res.innerHTML = '<div class="opwl-empty">Loading listings…</div>'; pager.innerHTML = ""; return; }
+    if (d.error) { res.innerHTML = d.error; pager.innerHTML = ""; sum.innerHTML = ""; return; }
+    var r = filtered(), rows = r.rows, total = rows.length;
+    var cap = CONFIG.maxPages * state.size, pages = Math.max(1, Math.min(CONFIG.maxPages, Math.ceil(total / state.size)));
+    if (state.page > pages) state.page = pages;
+    var start = (state.page - 1) * state.size, slice = rows.slice(start, Math.min(start + state.size, cap));
+    var noun = state.tab === "jobs" ? (total === 1 ? "job" : "jobs") : (total === 1 ? "listing" : "listings");
+    sum.innerHTML = "<span><b>" + fmtNum(total) + "</b> " + noun + (total ? " · showing " + fmtNum(start + 1) + "–" + fmtNum(start + slice.length) : "") + "</span>" +
+      "<span>Updated " + esc(dateTimeLabel(d.generated_at)) + " · " + (state.tab === "jobs"
+        ? "jobs posted in the last " + CONFIG.windowDays + " days"
+        : "listings still live on their source sites; removed once sold or withdrawn") + "</span>";
+    var hl = highlightTerms(r.groups);
+    var html = total > cap ? '<div class="opwl-note">Showing the newest ' + fmtNum(cap) + " of " + fmtNum(total) + ". Narrow your search or filters to see the rest.</div>" : "";
+    if (!total) html += '<div class="opwl-empty">No ' + (state.tab === "jobs" ? "jobs" : "plantations") + " match. Try fewer words, untick a filter, or widen the date range.</div>";
+    else html += '<ul class="opwl-list">' + slice.map(function (i) { return state.tab === "jobs" ? jobRow(i, hl) : plantationRow(i, hl); }).join("") + "</ul>";
+    res.innerHTML = html;
+    // pager
+    var b = [];
+    if (pages > 1) {
+      b.push('<button type="button" data-p="' + (state.page - 1) + '"' + (state.page === 1 ? " disabled" : "") + ">‹ Prev</button>");
+      for (var p = 1; p <= pages; p++) b.push('<button type="button" data-p="' + p + '"' + (p === state.page ? ' aria-current="page"' : "") + ">" + p + "</button>");
+      b.push('<button type="button" data-p="' + (state.page + 1) + '"' + (state.page === pages ? " disabled" : "") + ">Next ›</button>");
+    }
+    pager.innerHTML = b.join("");
+    renderFoot(d);
+  }
+
+  function renderFoot(d) {
+    var srcs = (d.sources || []).filter(function (s) { return s.status !== "disabled"; });
+    var live = srcs.filter(function (s) { return s.status === "ok"; }).length;
+    $(".opwl-foot").innerHTML = "<details><summary>Sources: " + live + " of " + srcs.length + " live on the last run. Listings link to the original advert; Oil Palm World does not verify them.</summary>" +
+      "<table><tr><th>Source</th><th>Status</th><th>Last successful refresh</th></tr>" +
+      srcs.map(function (s) { return "<tr><td>" + esc(s.name) + "</td><td>" + esc(s.status === "ok" ? "Live" : s.status === "blocked" ? "Temporarily unavailable" : s.status || "–") + "</td><td>" + esc(s.last_ok ? dateTimeLabel(s.last_ok) : "–") + "</td></tr>"; }).join("") +
+      "</table></details>";
+  }
+
+  /* ---------------------------- state in URL ---------------------------- */
+  function syncHash() {
+    var p = new URLSearchParams();
+    p.set("tab", state.tab);
+    if (state.q) p.set("q", state.q);
+    if (state.page > 1) p.set("page", state.page);
+    if (state.size !== CONFIG.defaultPageSize) p.set("size", state.size);
+    Object.keys(state.f).forEach(function (k) { var v = state.f[k]; if (v !== "" && v != null && !(Array.isArray(v) && !v.join(""))) p.set(k, Array.isArray(v) ? v.join("~") : v); });
+    var h = "#opwl=" + encodeURIComponent(p.toString());
+    if (location.hash !== h) history.replaceState(null, "", h);
+  }
+  function readHash() {
+    var m = location.hash.match(/opwl=([^&]+)/); if (!m) return;
+    var p = new URLSearchParams(decodeURIComponent(m[1]));
+    p.forEach(function (v, k) {
+      if (k === "tab") state.tab = v === "plantations" ? "plantations" : "jobs";
+      else if (k === "q") state.q = v;
+      else if (k === "page") state.page = Math.max(1, +v || 1);
+      else if (k === "size") state.size = CONFIG.pageSizes.indexOf(+v) >= 0 ? +v : CONFIG.defaultPageSize;
+      else if (k === "acres" || k === "price") state.f[k] = v.split("~");
+      else state.f[k] = v === "true" ? true : v === "false" ? false : (v.indexOf("~") >= 0 ? v.split("~") : v);
+    });
+  }
+
+  /* ---------------------------- loading ---------------------------- */
+  function prep(kind, payload) {
+    (payload.items || []).forEach(function (i) {
+      i._t = Date.parse(i.listed_date);
+      var keys = kind === "jobs" ? ["title", "company", "location", "state", "district", "country", "salary_text", "source_name", "employment_type", "category", "summary"]
+                                 : ["title", "location", "state", "district", "country", "tenure", "source_name", "agent", "property_type", "price_text"];
+      i._hay = " " + keys.map(function (k) { return fold(i[k]); }).join(" ") + " ";
+    });
+    return payload;
+  }
+  function load(kind) {
+    if (data[kind]) return;
+    if (window.OPW_LISTINGS_DATA && window.OPW_LISTINGS_DATA[kind]) { data[kind] = prep(kind, window.OPW_LISTINGS_DATA[kind]); afterLoad(kind); return; }
+    var headers = CONFIG.restNonce ? { "X-WP-Nonce": CONFIG.restNonce } : {};
+    fetch(CONFIG[kind + "Url"], { headers: headers, credentials: "same-origin", cache: "no-cache" })
+      .then(function (r) {
+        if (r.status === 401 || r.status === 403) throw { gate: true };
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      })
+      .then(function (j) { data[kind] = prep(kind, j); afterLoad(kind); })
+      .catch(function (e) {
+        data[kind] = { error: e && e.gate
+          ? '<div class="opwl-note">Plantation jobs and estates for sale are available to Oil Palm World subscribers. <a href="' + esc(CONFIG.subscribeUrl) + '">Subscribe or sign in</a> to view them.</div>'
+          : '<div class="opwl-note">Listings could not be loaded just now. Please refresh the page in a minute.</div>' };
+        afterLoad(kind);
+      });
+  }
+  function afterLoad(kind) { if (kind === state.tab) { buildFilters(); render(); } }
+
+  function setTab(tab) {
+    if (tab !== state.tab) { state.tab = tab; state.f = {}; state.page = 1; }
+    root.dataset.tab = tab;
+    root.querySelectorAll(".opwl-tab").forEach(function (b) { b.setAttribute("aria-selected", String(b.dataset.tab === tab)); });
+    $(".opwl-q").placeholder = tab === "jobs"
+      ? 'e.g. mill manager sabah · "estate manager" -assistant · company:wilmar'
+      : 'e.g. freehold johor · "oil palm" 100 acres · location:tawau';
+    buildFilters(); render(); load(tab);
+  }
+
+  /* ---------------------------- events ---------------------------- */
+  root.querySelectorAll(".opwl-tab").forEach(function (b) { b.addEventListener("click", function () { setTab(b.dataset.tab); }); });
+  $(".opwl-q").addEventListener("input", debounce(function (e) { state.q = e.target.value; state.page = 1; render(); }, 200));
+  $(".opwl-reset").addEventListener("click", function () { state.q = ""; state.f = {}; state.page = 1; $(".opwl-q").value = ""; buildFilters(); render(); });
+  $(".opwl-ftoggle").addEventListener("click", function (e) { var open = root.classList.toggle("opwl-fopen"); e.target.setAttribute("aria-expanded", String(open)); });
+  $(".opwl-help-btn").addEventListener("click", function (e) { var h = $("#opwl-help"); h.hidden = !h.hidden; e.target.setAttribute("aria-expanded", String(!h.hidden)); });
+  $(".opwl-pager").addEventListener("click", function (e) {
+    var p = e.target.getAttribute("data-p"); if (!p || e.target.disabled) return;
+    state.page = +p; render();
+    var top = root.getBoundingClientRect().top + window.pageYOffset - 80; window.scrollTo({ top: top, behavior: "smooth" });
+  });
+
+  readHash();
+  $(".opwl-q").value = state.q;
+  var initialTab = state.tab, keepF = state.f, keepPage = state.page;
+  state.tab = initialTab; setTab(initialTab); state.f = keepF; state.page = keepPage;
+  load(initialTab === "jobs" ? "plantations" : "jobs");   // pre-load the other tab quietly
+})();
+</script>
