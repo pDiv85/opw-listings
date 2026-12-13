@@ -74,12 +74,12 @@ jobs:
     - {<<: *ct, id: computrabajo_cr, name: Computrabajo Costa Rica, host: cr.computrabajo.com, country: Costa Rica, keywords: [palma-aceitera, palma-africana]}
 
     # Licensed aggregator for LinkedIn / Indeed / Glassdoor / career pages and countries with no scrapable board.
-    # Switches itself on when the repository secret JSEARCH_API_KEY exists. Runs once a day to stay within quota.
+    # Switches itself on when the repository secret JSEARCH_API_KEY exists. Runs about every other day to stay within the free quota.
     - id: jsearch
       name: Google Jobs via JSearch
       type: jsearch
       requires_env: JSEARCH_API_KEY
-      min_hours_between_runs: 24
+      min_hours_between_runs: 54   # about every other day; keeps 13 searches a run under the free plan's 200 a month
       num_pages: 1
       queries:
         - {query: "palm oil plantation jobs in Malaysia",        country: Malaysia,         country_code: MY}
