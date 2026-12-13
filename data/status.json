@@ -3,7 +3,7 @@
   "jobstreet_my": {
    "kind": "jobs",
    "name": "JobStreet Malaysia",
-   "last_run": "2026-12-13T01:13:13Z",
+   "last_run": "2026-12-13T01:41:39Z",
    "status": "blocked",
    "count": 0,
    "message": "HTTP 403 from https://my.jobstreet.com/api/jobsearch/v5/search?siteKey=MY-Main&sourcesystem=houston&keywords=palm+oil&page=1&pageSize=",
@@ -12,7 +12,7 @@
   "jobstreet_id": {
    "kind": "jobs",
    "name": "JobStreet Indonesia",
-   "last_run": "2026-12-13T01:13:13Z",
+   "last_run": "2026-12-13T01:41:39Z",
    "status": "blocked",
    "count": 0,
    "message": "HTTP 403 from https://id.jobstreet.com/api/jobsearch/v5/search?siteKey=ID-Main&sourcesystem=houston&keywords=sawit&page=1&pageSize=100",
@@ -27,80 +27,83 @@
   "computrabajo_co": {
    "kind": "jobs",
    "name": "Computrabajo Colombia",
-   "last_run": "2026-12-13T01:13:13Z",
+   "last_run": "2026-12-13T01:41:39Z",
    "status": "ok",
    "count": 69,
    "message": "",
-   "last_ok": "2026-12-13T01:13:13Z"
+   "last_ok": "2026-12-13T01:41:39Z"
   },
   "computrabajo_pe": {
    "kind": "jobs",
    "name": "Computrabajo Peru",
-   "last_run": "2026-12-13T01:13:13Z",
+   "last_run": "2026-12-13T01:41:39Z",
    "status": "ok",
    "count": 7,
    "message": "",
-   "last_ok": "2026-12-13T01:13:13Z"
+   "last_ok": "2026-12-13T01:41:39Z"
   },
   "computrabajo_gt": {
    "kind": "jobs",
    "name": "Computrabajo Guatemala",
-   "last_run": "2026-12-13T01:13:13Z",
+   "last_run": "2026-12-13T01:41:39Z",
    "status": "ok",
    "count": 66,
    "message": "",
-   "last_ok": "2026-12-13T01:13:13Z"
+   "last_ok": "2026-12-13T01:41:39Z"
   },
   "computrabajo_hn": {
    "kind": "jobs",
    "name": "Computrabajo Honduras",
-   "last_run": "2026-12-13T01:13:13Z",
+   "last_run": "2026-12-13T01:41:39Z",
    "status": "ok",
    "count": 0,
    "message": "",
-   "last_ok": "2026-12-13T01:13:13Z"
+   "last_ok": "2026-12-13T01:41:39Z"
   },
   "computrabajo_ec": {
    "kind": "jobs",
    "name": "Computrabajo Ecuador",
-   "last_run": "2026-12-13T01:13:13Z",
+   "last_run": "2026-12-13T01:41:39Z",
    "status": "ok",
    "count": 0,
    "message": "",
-   "last_ok": "2026-12-13T01:13:13Z"
+   "last_ok": "2026-12-13T01:41:39Z"
   },
   "computrabajo_mx": {
    "kind": "jobs",
    "name": "Computrabajo Mexico",
-   "last_run": "2026-12-13T01:13:13Z",
+   "last_run": "2026-12-13T01:41:39Z",
    "status": "ok",
    "count": 0,
    "message": "",
-   "last_ok": "2026-12-13T01:13:13Z"
+   "last_ok": "2026-12-13T01:41:39Z"
   },
   "computrabajo_cr": {
    "kind": "jobs",
    "name": "Computrabajo Costa Rica",
-   "last_run": "2026-12-13T01:13:13Z",
+   "last_run": "2026-12-13T01:41:39Z",
    "status": "ok",
    "count": 0,
    "message": "",
-   "last_ok": "2026-12-13T01:13:13Z"
+   "last_ok": "2026-12-13T01:41:39Z"
   },
   "jsearch": {
    "kind": "jobs",
    "name": "Google Jobs via JSearch",
-   "status": "disabled",
-   "message": "Add the repository secret JSEARCH_API_KEY to switch this source on"
+   "last_run": "2026-12-13T01:41:39Z",
+   "status": "error",
+   "count": 0,
+   "message": "HTTPError: 404 Client Error: Not Found for url: https://jsearch.p.rapidapi.com/search?query=palm+oil+plantation+jobs+in+Malaysia&page=1&num_pages=1&date_posted=month&country=my",
+   "last_ok": null
   },
   "manual_jobs": {
    "kind": "jobs",
    "name": "OPW research desk (jobs)",
-   "last_run": "2026-12-13T01:13:13Z",
+   "last_run": "2026-12-13T01:41:39Z",
    "status": "ok",
    "count": 0,
    "message": "",
-   "last_ok": "2026-12-13T01:13:13Z"
+   "last_ok": "2026-12-13T01:41:39Z"
   },
   "propertyguru_my_sale": {
    "kind": "plantations",
@@ -149,6 +152,56 @@
   }
  },
  "runs": [
+  {
+   "at": "2026-12-13T01:41:39Z",
+   "results": {
+    "jobstreet_my": {
+     "status": "blocked",
+     "count": 0
+    },
+    "jobstreet_id": {
+     "status": "blocked",
+     "count": 0
+    },
+    "computrabajo_co": {
+     "status": "ok",
+     "count": 69
+    },
+    "computrabajo_pe": {
+     "status": "ok",
+     "count": 7
+    },
+    "computrabajo_gt": {
+     "status": "ok",
+     "count": 66
+    },
+    "computrabajo_hn": {
+     "status": "ok",
+     "count": 0
+    },
+    "computrabajo_ec": {
+     "status": "ok",
+     "count": 0
+    },
+    "computrabajo_mx": {
+     "status": "ok",
+     "count": 0
+    },
+    "computrabajo_cr": {
+     "status": "ok",
+     "count": 0
+    },
+    "jsearch": {
+     "status": "error",
+     "count": 0
+    },
+    "manual_jobs": {
+     "status": "ok",
+     "count": 0
+    }
+   },
+   "jobs_published": 123
+  },
   {
    "at": "2026-12-13T01:13:13Z",
    "results": {
@@ -224,5 +277,5 @@
    "plantations_published": 0
   }
  ],
- "generated_at": "2026-12-13T01:13:13Z"
+ "generated_at": "2026-12-13T01:41:39Z"
 }
