@@ -29,7 +29,10 @@ def fetch(src: dict, ctx) -> list[dict]:
         data = ctx.http.get(ENDPOINT, params=params, headers=headers, expect_json=True)
         if data.get("status") not in (None, "OK"):
             raise RuntimeError(f"JSearch error: {str(data)[:200]}")
-        for d in data.get("data") or []:
+        payload = data.get("data")
+        # API v5 nests the list as {"jobs": [...], "cursor": ...}; older versions returned the list itself.
+        jobs = payload.get("jobs") if isinstance(payload, dict) else payload
+        for d in jobs or []:
             jid = d.get("job_id")
             if not jid or jid in seen:
                 continue

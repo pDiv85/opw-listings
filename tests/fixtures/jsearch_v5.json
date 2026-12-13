@@ -1,0 +1,9 @@
+{"status": "OK", "request_id": "test", "parameters": {"query": "palm oil plantation jobs in Malaysia", "country": "my"},
+ "data": {"cursor": "next", "jobs": [
+  {"job_id": "abc123", "job_title": "Estate Manager, Oil Palm Plantation", "employer_name": "Sample Plantations Berhad",
+   "job_description": "Manage a 3,000 ha oil palm estate, harvesting and FFB evacuation.", "job_publisher": "LinkedIn",
+   "job_apply_link": "https://www.linkedin.com/jobs/view/1", "job_google_link": "https://www.google.com/search?q=jobs",
+   "job_city": "Kluang", "job_state": "Johor", "job_country": "MY", "job_employment_type": "Full-time",
+   "job_min_salary": null, "job_max_salary": null, "job_salary_period": null,
+   "job_posted_at_datetime_utc": "2026-11-20T00:00:00.000Z"}
+ ]}}

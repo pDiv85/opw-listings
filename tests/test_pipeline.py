@@ -217,3 +217,24 @@ def test_classify_markers():
     assert verify.classify(u, 404, u, "", [], []) .startswith("no longer")
     assert verify.classify(u, 200, u, "<p>Iklan ini telah dijual</p>", ["telah dijual"], []) == "sold"
     assert verify.classify(u, 200, u, "<script>var t='no longer available'</script><p>5 ekar</p>", [], ["no longer available"]) == "live"
+
+
+def test_jsearch_v5_and_older_layout(monkeypatch):
+    from scraper.sources import jsearch
+    monkeypatch.setenv("JSEARCH_API_KEY", "test-key")
+    src = {"id": "jsearch", "name": "Google Jobs via JSearch", "num_pages": 1,
+           "queries": [{"query": "palm oil plantation jobs in Malaysia", "country": "Malaysia", "country_code": "MY"}]}
+    items = jsearch.fetch(src, Ctx({"jsearch": "jsearch_v5.json"}))
+    assert len(items) == 1
+    d = items[0]
+    assert d["id"] == "jsearch:abc123" and d["company"] == "Sample Plantations Berhad"
+    assert d["source_name"] == "LinkedIn (via JSearch)" and d["state"] == "Johor"
+
+    class OldHttp:
+        def get(self, url, params=None, headers=None, expect_json=False):
+            v5 = json.loads((FIX / "jsearch_v5.json").read_text())
+            return {"status": "OK", "data": v5["data"]["jobs"]}
+
+    ctx = Ctx({})
+    ctx.http = OldHttp()
+    assert len(jsearch.fetch(src, ctx)) == 1
