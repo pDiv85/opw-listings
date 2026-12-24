@@ -3,7 +3,7 @@
   "jobstreet_my": {
    "kind": "jobs",
    "name": "JobStreet Malaysia",
-   "last_run": "2026-12-23T22:55:37Z",
+   "last_run": "2026-12-24T06:02:07Z",
    "status": "blocked",
    "count": 0,
    "message": "HTTP 403 from https://my.jobstreet.com/api/jobsearch/v5/search?siteKey=MY-Main&sourcesystem=houston&keywords=palm+oil&page=1&pageSize=",
@@ -12,7 +12,7 @@
   "jobstreet_id": {
    "kind": "jobs",
    "name": "JobStreet Indonesia",
-   "last_run": "2026-12-23T22:55:37Z",
+   "last_run": "2026-12-24T06:02:07Z",
    "status": "blocked",
    "count": 0,
    "message": "HTTP 403 from https://id.jobstreet.com/api/jobsearch/v5/search?siteKey=ID-Main&sourcesystem=houston&keywords=sawit&page=1&pageSize=100",
@@ -27,65 +27,65 @@
   "computrabajo_co": {
    "kind": "jobs",
    "name": "Computrabajo Colombia",
-   "last_run": "2026-12-23T22:55:37Z",
+   "last_run": "2026-12-24T06:02:07Z",
    "status": "ok",
    "count": 66,
    "message": "",
-   "last_ok": "2026-12-23T22:55:37Z"
+   "last_ok": "2026-12-24T06:02:07Z"
   },
   "computrabajo_pe": {
    "kind": "jobs",
    "name": "Computrabajo Peru",
-   "last_run": "2026-12-23T22:55:37Z",
+   "last_run": "2026-12-24T06:02:07Z",
    "status": "ok",
    "count": 5,
    "message": "",
-   "last_ok": "2026-12-23T22:55:37Z"
+   "last_ok": "2026-12-24T06:02:07Z"
   },
   "computrabajo_gt": {
    "kind": "jobs",
    "name": "Computrabajo Guatemala",
-   "last_run": "2026-12-23T22:55:37Z",
+   "last_run": "2026-12-24T06:02:07Z",
    "status": "ok",
-   "count": 75,
+   "count": 78,
    "message": "",
-   "last_ok": "2026-12-23T22:55:37Z"
+   "last_ok": "2026-12-24T06:02:07Z"
   },
   "computrabajo_hn": {
    "kind": "jobs",
    "name": "Computrabajo Honduras",
-   "last_run": "2026-12-23T22:55:37Z",
+   "last_run": "2026-12-24T06:02:07Z",
    "status": "ok",
    "count": 0,
    "message": "",
-   "last_ok": "2026-12-23T22:55:37Z"
+   "last_ok": "2026-12-24T06:02:07Z"
   },
   "computrabajo_ec": {
    "kind": "jobs",
    "name": "Computrabajo Ecuador",
-   "last_run": "2026-12-23T22:55:37Z",
+   "last_run": "2026-12-24T06:02:07Z",
    "status": "ok",
    "count": 0,
    "message": "",
-   "last_ok": "2026-12-23T22:55:37Z"
+   "last_ok": "2026-12-24T06:02:07Z"
   },
   "computrabajo_mx": {
    "kind": "jobs",
    "name": "Computrabajo Mexico",
-   "last_run": "2026-12-23T22:55:37Z",
+   "last_run": "2026-12-24T06:02:07Z",
    "status": "ok",
    "count": 0,
    "message": "",
-   "last_ok": "2026-12-23T22:55:37Z"
+   "last_ok": "2026-12-24T06:02:07Z"
   },
   "computrabajo_cr": {
    "kind": "jobs",
    "name": "Computrabajo Costa Rica",
-   "last_run": "2026-12-23T22:55:37Z",
+   "last_run": "2026-12-24T06:02:07Z",
    "status": "ok",
    "count": 0,
    "message": "",
-   "last_ok": "2026-12-23T22:55:37Z"
+   "last_ok": "2026-12-24T06:02:07Z"
   },
   "jsearch": {
    "kind": "jobs",
@@ -99,16 +99,16 @@
   "manual_jobs": {
    "kind": "jobs",
    "name": "OPW research desk (jobs)",
-   "last_run": "2026-12-23T22:55:37Z",
+   "last_run": "2026-12-24T06:02:07Z",
    "status": "ok",
    "count": 0,
    "message": "",
-   "last_ok": "2026-12-23T22:55:37Z"
+   "last_ok": "2026-12-24T06:02:07Z"
   },
   "propertyguru_my_sale": {
    "kind": "plantations",
    "name": "PropertyGuru Malaysia (sale)",
-   "last_run": "2026-12-23T22:55:37Z",
+   "last_run": "2026-12-24T06:02:07Z",
    "status": "blocked",
    "count": 0,
    "message": "HTTP 403 from https://www.propertyguru.com.my/agricultural-land-for-sale?freetext=oil+palm&sort=date&order=desc",
@@ -117,7 +117,7 @@
   "propertyguru_my_lease": {
    "kind": "plantations",
    "name": "PropertyGuru Malaysia (rent)",
-   "last_run": "2026-12-23T22:55:37Z",
+   "last_run": "2026-12-24T06:02:07Z",
    "status": "blocked",
    "count": 0,
    "message": "HTTP 403 from https://www.propertyguru.com.my/agricultural-land-for-rent?freetext=oil+palm&sort=date&order=desc",
@@ -126,16 +126,16 @@
   "mudah_my_sale": {
    "kind": "plantations",
    "name": "Mudah.my (sale)",
-   "last_run": "2026-12-23T22:55:37Z",
+   "last_run": "2026-12-24T06:02:07Z",
    "status": "blocked",
    "count": 0,
-   "message": "HTTP 429 from https://www.mudah.my/malaysia/land-for-sale?o=12&q=sawit",
+   "message": "HTTP 429 from https://www.mudah.my/malaysia/land-for-sale?q=sawit&o=11",
    "last_ok": null
   },
   "mudah_my_lease": {
    "kind": "plantations",
    "name": "Mudah.my (rent)",
-   "last_run": "2026-12-23T22:55:37Z",
+   "last_run": "2026-12-24T06:02:07Z",
    "status": "blocked",
    "count": 0,
    "message": "HTTP 429 from https://www.mudah.my/malaysia/land-for-rent?q=sawit",
@@ -144,14 +144,88 @@
   "manual_plantations": {
    "kind": "plantations",
    "name": "OPW research desk (plantations)",
-   "last_run": "2026-12-23T22:55:37Z",
+   "last_run": "2026-12-24T06:02:07Z",
    "status": "ok",
    "count": 0,
    "message": "",
-   "last_ok": "2026-12-23T22:55:37Z"
+   "last_ok": "2026-12-24T06:02:07Z"
   }
  },
  "runs": [
+  {
+   "at": "2026-12-24T06:02:07Z",
+   "results": {
+    "jobstreet_my": {
+     "status": "blocked",
+     "count": 0
+    },
+    "jobstreet_id": {
+     "status": "blocked",
+     "count": 0
+    },
+    "computrabajo_co": {
+     "status": "ok",
+     "count": 66
+    },
+    "computrabajo_pe": {
+     "status": "ok",
+     "count": 5
+    },
+    "computrabajo_gt": {
+     "status": "ok",
+     "count": 78
+    },
+    "computrabajo_hn": {
+     "status": "ok",
+     "count": 0
+    },
+    "computrabajo_ec": {
+     "status": "ok",
+     "count": 0
+    },
+    "computrabajo_mx": {
+     "status": "ok",
+     "count": 0
+    },
+    "computrabajo_cr": {
+     "status": "ok",
+     "count": 0
+    },
+    "manual_jobs": {
+     "status": "ok",
+     "count": 0
+    },
+    "propertyguru_my_sale": {
+     "status": "blocked",
+     "count": 0
+    },
+    "propertyguru_my_lease": {
+     "status": "blocked",
+     "count": 0
+    },
+    "mudah_my_sale": {
+     "status": "blocked",
+     "count": 0
+    },
+    "mudah_my_lease": {
+     "status": "blocked",
+     "count": 0
+    },
+    "manual_plantations": {
+     "status": "ok",
+     "count": 0
+    }
+   },
+   "jobs_published": 183,
+   "plantations_verification": {
+    "checked": 4,
+    "live": 4,
+    "sold": 0,
+    "gone": 0,
+    "could_not_check": 0
+   },
+   "plantations_published": 4
+  },
   {
    "at": "2026-12-23T22:55:37Z",
    "results": {
@@ -3008,81 +3082,7 @@
     }
    },
    "jobs_published": 123
-  },
-  {
-   "at": "2026-12-13T01:13:13Z",
-   "results": {
-    "jobstreet_my": {
-     "status": "blocked",
-     "count": 0
-    },
-    "jobstreet_id": {
-     "status": "blocked",
-     "count": 0
-    },
-    "computrabajo_co": {
-     "status": "ok",
-     "count": 69
-    },
-    "computrabajo_pe": {
-     "status": "ok",
-     "count": 7
-    },
-    "computrabajo_gt": {
-     "status": "ok",
-     "count": 66
-    },
-    "computrabajo_hn": {
-     "status": "ok",
-     "count": 0
-    },
-    "computrabajo_ec": {
-     "status": "ok",
-     "count": 0
-    },
-    "computrabajo_mx": {
-     "status": "ok",
-     "count": 0
-    },
-    "computrabajo_cr": {
-     "status": "ok",
-     "count": 0
-    },
-    "manual_jobs": {
-     "status": "ok",
-     "count": 0
-    },
-    "propertyguru_my_sale": {
-     "status": "blocked",
-     "count": 0
-    },
-    "propertyguru_my_lease": {
-     "status": "blocked",
-     "count": 0
-    },
-    "mudah_my_sale": {
-     "status": "blocked",
-     "count": 0
-    },
-    "mudah_my_lease": {
-     "status": "blocked",
-     "count": 0
-    },
-    "manual_plantations": {
-     "status": "ok",
-     "count": 0
-    }
-   },
-   "jobs_published": 130,
-   "plantations_verification": {
-    "checked": 0,
-    "live": 0,
-    "sold": 0,
-    "gone": 0,
-    "could_not_check": 0
-   },
-   "plantations_published": 0
   }
  ],
- "generated_at": "2026-12-23T22:55:37Z"
+ "generated_at": "2026-12-24T06:02:07Z"
 }
